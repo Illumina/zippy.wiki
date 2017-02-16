@@ -17,13 +17,47 @@ Let's look at a simple runner:
 ```
 class SubsampleBAMRunner(ModularRunner):
     def get_output(self, sample):
-        return os.path.join(self.params.self.output_dir, sample+".sub.bam")
+        sample_name = self.sample_sheet.sample_id_to_sample_name(sample)        
+        return {'bam': os.path.join(self.params.self.output_dir, sample_name+".sub.bam")}
 
     def workflow(self, workflowRunner):
+        """
+        TODO: might the aligner return more than 1 BAM?
+        """
         self.task = defaultdict(list)
+        if not os.path.exists(self.params.self.output_dir):
+            os.makedirs(self.params.self.output_dir)
         for sample in self.sample_sheet.get_sample_ids():
+            sample_name = self.sample_sheet.sample_id_to_sample_name(sample)                    
             dependencies = self.previous_stage.get_dependencies(sample)                
-            bam_file = self.previous_stage.get_output(sample)
-            new_bam_file = os.path.join(self.params.self.output_dir, sample+".sub.bam")
-            subsample_task.append(self.addTask("subsample{}".format(sample), 'samtools view -s {3}{0} -b {1} > {2}'.format(self.params.self.subsample_fraction, bam_file, new_bam_file, random.randint(0,100000)), dependencies=dependencies))
+            bam_file = self.previous_stage.get_output(sample)['bam']
+            new_bam_file = os.path.join(self.params.self.output_dir, sample_name+".sub.bam")
+            subsample_command = 'samtools view -s {3}{0} -b {1} > {2}'.format(
+                self.params.self.subsample_fraction, bam_file, new_bam_file, random.randint(0,100000))
+            self.task[sample].append(workflowRunner.addTask('{}_{}'.format(self.identifier, sample), subsample_command, dependencies=dependencies))
 ```
+
+There are a few interesting things to note about this runner.
+
+- It uses two instance specific parameters: params.self.output_directory, and params.self.subsample_fraction.  This allows it to be instantiated multiple times with different subsample_fractions in the same pipeline.
+
+- You will often follow this useful pattern to instantiate a workflow:
+    ```
+    self.task = defaultdict(list)
+    if not os.path.exists(self.params.self.output_dir):
+        os.makedirs(self.params.self.output_dir)
+    for sample in self.sample_sheet.get_sample_ids():
+        sample_name = self.sample_sheet.sample_id_to_sample_name(sample)                    
+        dependencies = self.previous_stage.get_dependencies(sample)                
+        bam_file = self.previous_stage.get_output(sample)['bam']
+    ```
+    This pattern lets you set up your output, iterate through samples, get the sample_name, get your pipeline dependencies, and your input file.  You're now all set to setup your command.
+
+- You will often follow this other useful pattern to close out a workflow:
+    ```
+    self.task[sample].append(workflowRunner.addTask('{}_{}'.format(self.identifier, sample), subsample_command, dependencies=dependencies))
+    ```
+
+    This pattern adds your command to the workflow, mindful of dependencies, and sets up self.task[sample] to contain this sample's new dependencies for this stage.
+
+There are many other examples in ModularRunner.py that show a variety of ways to implement your pipeline stage!
