@@ -7,7 +7,7 @@ Here we list the current zippy modules and their file output formats.  To use a 
 - BWAAlignStatsRunner: Performs various picard metrics
   - Outputs align_stats, insert_stats, insert_plot (pdf image)
 - DataRunner: Loads into the pipeline external data from a specified directory.
-  - Outputs all data found in the specified directory.  It assumes that all data files associated with a sample will have the **sample name** somewhere in the filename.  The output type is taken from the filename.
+  - Outputs all data found in the specified directory.  It assumes that all data files associated with a sample will have the **sample name** somewhere in the filename.  The output type is taken from the file extension.
 - RSEMRunner: RNA quantification
   - Outputs rsem (a genes.results file)
 - MACSRunner: Peak calling
