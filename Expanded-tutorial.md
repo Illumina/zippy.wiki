@@ -68,7 +68,7 @@ Here is a pipeline.proto that performs peak calling comparing two different mark
 }
 ```
 
-And here is it's configured output.  Note that, for pipelines of this complexity, the previous_stage inference methods will not be sufficient.  You must ensure that the pipeline stages are properly wired up!
+And here is its configured output.  Note that, for pipelines of this complexity, the previous_stage inference methods will not be sufficient.  You must ensure that the pipeline stages are properly wired up!
 
 ```
 {
