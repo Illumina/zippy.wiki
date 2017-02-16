@@ -21,9 +21,6 @@ class SubsampleBAMRunner(ModularRunner):
         return {'bam': os.path.join(self.params.self.output_dir, sample_name+".sub.bam")}
 
     def workflow(self, workflowRunner):
-        """
-        TODO: might the aligner return more than 1 BAM?
-        """
         self.task = defaultdict(list)
         if not os.path.exists(self.params.self.output_dir):
             os.makedirs(self.params.self.output_dir)
