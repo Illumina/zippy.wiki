@@ -57,4 +57,6 @@ There are a few interesting things to note about this runner.
 
     This pattern adds your command to the workflow, mindful of dependencies, and sets up self.task[sample] to contain this sample's new dependencies for this stage.
 
+- Your output should be per-sample, and in the form of a python dictionary.  The map should be from file_type to file_name.  If you are using a common file type, make sure that your file_type descriptor matches what other modules expect!
+
 There are many other examples in ModularRunner.py that show a variety of ways to implement your pipeline stage!
