@@ -20,3 +20,5 @@ Here we list the current zippy modules and their file output formats.  To use a 
   - Outputs bam
 - Pisces: Runs... uh... you got this one.  Experimental!
   - Outputs vcf
+- STAR: Experimental!
+  - Outputs bam
