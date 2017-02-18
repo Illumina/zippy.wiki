@@ -26,8 +26,8 @@ class SubsampleBAMRunner(ModularRunner):
             os.makedirs(self.params.self.output_dir)
         for sample in self.sample_sheet.get_sample_ids():
             sample_name = self.sample_sheet.sample_id_to_sample_name(sample)                    
-            dependencies = self.previous_stage.get_dependencies(sample)                
-            bam_file = self.previous_stage.get_output(sample)['bam']
+            dependencies = self.collect_dependencies(sample)                
+            bam_file = self.collect_input(sample, 'bam')
             new_bam_file = os.path.join(self.params.self.output_dir, sample_name+".sub.bam")
             subsample_command = 'samtools view -s {3}{0} -b {1} > {2}'.format(
                 self.params.self.subsample_fraction, bam_file, new_bam_file, random.randint(0,100000))
@@ -45,10 +45,10 @@ There are a few interesting things to note about this runner.
         os.makedirs(self.params.self.output_dir)
     for sample in self.sample_sheet.get_sample_ids():
         sample_name = self.sample_sheet.sample_id_to_sample_name(sample)                    
-        dependencies = self.previous_stage.get_dependencies(sample)                
-        bam_file = self.previous_stage.get_output(sample)['bam']
+        dependencies = self.collect_dependencies(sample)                
+        bam_file = self.collect_input(sample, 'bam')
     ```
-    This pattern lets you set up your output, iterate through samples, get the sample_name, get your pipeline dependencies, and your input file.  You're now all set to setup your command.
+    This pattern lets you set up your output, iterate through samples, get the sample_name, get your pipeline dependencies, and your input file.  Note the built in helper functions 'collect_dependencies' and 'collect_input', that return all of the relevant input/dependencies per-sample.  You're now all set to setup your command.
 
 - You will often follow this other useful pattern to close out a workflow:
     ```
