@@ -95,7 +95,7 @@ And here is its configured output.  Note that, for pipelines of this complexity,
             "use_mate_cigar": false,
             "identifier": "markduplicates.1",
             "output_dir": "",
-            "previous_stage": "markduplicates",
+            "previous_stage": "bwa",
             "stage": "markduplicates"
         },
         {
