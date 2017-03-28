@@ -4,7 +4,8 @@ Want to make a new ZIPPY module?  Awesome!  Here's what you need to know:
 - ZIPPY module names must terminate in Runner
 - ZIPPY modules have three important parks
   - workflow.  The workflow function is where the heavy lifting happens.  The workflow function is passed a pyflow workflowRunner object, which should be used to execute any jobs needed to perform the module's task.
-  - dependencies.  The module must be able to determine which of its pyflow tasks are needed for each sample.  By default, setting self.task[sample_id] to be a list of all tasks that sample sample_id depends on is sufficient.  If something more complicated is needed, the function get_dependencies can be overridden.
+  - dependencies.  The module must be able to determine which of its pyflow tasks are needed for each sample.  By default, setting self.task[sample] to be a list of all tasks that the sample depends on is sufficient.  If something more complicated is needed, the function get_dependencies can be overridden.
+  - the sample object is a namedtuple with fields sample.id and sample.name
   - output.  The module must define the function
   `def get_output(self, sample):`
   to return the file or files it produces as output
