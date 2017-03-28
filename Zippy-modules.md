@@ -16,6 +16,9 @@ Here we list the current zippy modules and their file output formats.  To use a 
   - Outputs bam
 - SubsampleBAMRunner: Runs samtools view subsampling
   - Outputs bam
+- MergeBamRunner: Runs samtools merge.  Currently many-to-one, but a many-to-fewer version is possible.
+  - Inputs: samples: which sample names to merge from incoming stages
+  - Outputs (one) bam
 - IndelRealignment: Runs Hygea.  Experimental!
   - Outputs bam
 - Pisces: Runs... uh... you got this one.  Experimental!
