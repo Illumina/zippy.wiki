@@ -1,5 +1,6 @@
 Want to make a new ZIPPY module?  Awesome!  Here's what you need to know:
 
+- ZIPPY modules must be defined in a file of your choice that is importable from python.  To tell ZIPPY that you are using custom modules, you must set 'imports' in your parameter json file to a list of names for python to import.
 - ZIPPY modules are subclasses of ModularRunner
 - ZIPPY module names must terminate in Runner
 - ZIPPY modules have three important parks
