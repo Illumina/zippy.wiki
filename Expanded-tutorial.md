@@ -76,7 +76,7 @@ And here is its configured output.  Note that, for pipelines of this complexity,
 {
     "wildcards": {
         "path": "/path/to/root/dir"
-    }
+    },
     "stages": [
         {
             "identifier": "bcl2fastq",
