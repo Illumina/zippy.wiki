@@ -3,9 +3,9 @@ Want to make a new ZIPPY module?  Awesome!  Here's what you need to know:
 - ZIPPY modules must be defined in a file of your choice that is importable from python.  To tell ZIPPY that you are using custom modules, you must set 'imports' in your parameter json file to a list of names for python to import.
 - ZIPPY modules are subclasses of ModularRunner
 - ZIPPY module names must terminate in Runner
-- ZIPPY modules have three important parks
+- ZIPPY modules have three important parts
   - workflow.  The workflow function is where the heavy lifting happens.  The workflow function is passed a pyflow workflowRunner object, which should be used to execute any jobs needed to perform the module's task.
-  - dependencies.  The module must be able to determine which of its pyflow tasks are needed for each sample.  By default, setting self.task[sample] to be a list of all tasks that the sample depends on is sufficient.  If something more complicated is needed, the function get_dependencies can be overridden.
+  - dependencies.  The module must call collect_dependencies(sample) to find the list of dependencies that sample depends on.  These dependencies are used for the initial set of tasks added to the workflowRunner.  Similarly, the module must output all dependencies that consumers of its output would require.  By default, setting self.task[sample] to be a list of all tasks that the sample depends on is sufficient.  If something more complicated is needed, the function get_dependencies can be overridden.  Note that the dependency format is inherited from pyflow.  See the pyflow documentation for more details.
   - the sample object is a namedtuple with fields sample.id and sample.name
   - output.  The module must define the function
   `def get_output(self, sample):`
