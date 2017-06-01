@@ -1,6 +1,6 @@
 Welcome to the ZIPPY wiki!
 
-**For new users**, begin with the package Readme.  After that, take a look at the expanded tutorial and the list of implemented modules.
+**For new users**, begin with the package Readme.  After that, take a look at the expanded tutorial and the list of implemented modules.  Once you've compiled some workflows, take a look at the complete params file syntax to learn more!
 
 **For developers**, check out the section on how to implement new ZIPPY modules
 
