@@ -6,10 +6,10 @@ Want to make a new ZIPPY module?  Awesome!  Here's what you need to know:
 - ZIPPY modules have three important parts
   - workflow.  The workflow function is where the heavy lifting happens.  The workflow function is passed a pyflow workflowRunner object, which should be used to execute any jobs needed to perform the module's task.
   - dependencies.  The module must call collect_dependencies(sample) to find the list of dependencies that sample depends on.  These dependencies are used for the initial set of tasks added to the workflowRunner.  Similarly, the module must output all dependencies that consumers of its output would require.  By default, setting self.task[sample] to be a list of all tasks that the sample depends on is sufficient.  If something more complicated is needed, the function get_dependencies can be overridden.  Note that the dependency format is inherited from pyflow.  See the pyflow documentation for more details.
-  - the sample object is a namedtuple with fields sample.id and sample.name
   - output.  The module must define the function
   `def get_output(self, sample):`
   to return the file or files it produces as output
+- A module can find its input samples using self.collect_samples().  This returns a list of sample objects.  The sample object is a namedtuple with fields sample.id and sample.name
 - The params object contains all the parameters for the class that need to be chosen by the user.  There are two parts of the namespace
   - global.  For example, params.genome refers to the genome fasta file, which is the same for all pipeline modules.
   - local.  Some parameters vary per instance of the module, such as the output directory.  We do some magic so that these parameters can be accessed using the self keyword, e.g., params.self.output_dir.
