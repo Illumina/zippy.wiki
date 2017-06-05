@@ -23,5 +23,9 @@ Here we list the current zippy modules and their file output formats.  To use a 
   - Outputs bam
 - Pisces: Runs... uh... you got this one.  Experimental!
   - Outputs vcf
-- STAR: Experimental!
+- STAR:
+  - Takes the 'args' parameter for command line arguments to be passed to STAR
   - Outputs bam
+- FastQC
+  - Inputs: fastq
+  - Outputs: produces statistical output, but currently returns no output to ZIPPY
