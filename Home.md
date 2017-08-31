@@ -9,5 +9,3 @@ Welcome to the ZIPPY wiki!
 - make_params.py ('Compiles' a list of stages into a full workflow json.)
 - ModularRunner.py  (Contains the current set of modules)
 - params.py (Helper object for handling parameters)
-
-(This repo evolved organically from another project, and cleaning it up is TBD.)
