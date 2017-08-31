@@ -1,6 +1,6 @@
 Here we list the current zippy modules and their file output formats.  To use a module, type the name before 'Runner' as a stage into your proto.json.  The names are case-insensitive.
 
-**Help on individual stages is now available directly from the command line.  Try 'python zippy.py --help <stage>Runner**
+**Help on individual stages is now available directly from the command line.  Try 'python zippy.py --help (stage)Runner**
 
 - Bcl2FastQRunner
   - Outputs fastq
