@@ -2,6 +2,24 @@ ZIPPY is largely designed to be run from the command line using json files as th
 
 The ZIPPY API lets you load, modify, save and execute ZIPPY parameters files.  The API has a whole 4 functions:
 
+def api_load_params(fname, defaults_fname=None)
+    """
+    Loads a valid zippy parameters file or template file from disk.  Represents the file as a native python object (c.f., the python json module)
+    """
+
+def api_save_params(params, fname)
+    """
+    Writes a python object (structured as json) to a file.  Used to write files which can then by run using 'python zippy.py your_file.json'
+    """
+
+def api_build_zippy(params_dictionary)
+    """
+    Call ZIPPY from python, specifying a params dictionary instead of going through makeparams.  Returns a zippy object,
+    which can then be run using the call x.api_run_zippy()
+    """
+
+def api_run_zippy(self, mode='sge')
+
 
 Example: running the same zippy settings over multiple runs.  Given a input map of runs, we load a base parameters file, and set the input run directory and other parameters on a per-run basis.
 
@@ -20,7 +38,7 @@ Example: running the same zippy settings over multiple runs.  Given a input map 
 
 And here is the example base_params.json:
 
-{
+    {
         "stages": [
             {
                 "identifier": "data", 
