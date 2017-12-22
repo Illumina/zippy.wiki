@@ -15,7 +15,7 @@ The ZIPPY API lets you load, modify, save and execute ZIPPY parameters files.  T
     def build_zippy(params_dictionary)
     """
     Call ZIPPY from python, specifying a params dictionary instead of going through makeparams.  Returns a zippy object,
-    which can then be run using the call x.api_run_zippy()
+    which can then be run using the call x.run_zippy()
     """
 
     def run_zippy(self, mode='sge')
@@ -28,15 +28,15 @@ Example: running the same zippy settings over multiple runs.  Given a input map 
     import zippy
     for (identifier, dir_name) in run_map.iteritems():
         #load template params file
-        params = zippy.api_load_params('base_params.json')
+        params = zippy.load_params('base_params.json')
         for i in range(len(stages)):
             params.stages[i].output_dir = os.path.join(dir_name,params.stages[i].identifier)
         #prepare the input to the data stage
         params.stages[0].samples = get_samples(identifier)
         params.scratch_path = '/path/to/scratch/{}'.format(identifier)
-        wflow = zippy.api_build_zippy(params)
-        zippy.api_save_params(params, 'api_params_{}.json'.format(identifier))
-        wflow.api_run_zippy()
+        wflow = zippy.build_zippy(params)
+        zippy.save_params(params, 'api_params_{}.json'.format(identifier))
+        wflow.run_zippy()
 
 And here is the example base_params.json:
 
