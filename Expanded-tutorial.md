@@ -12,7 +12,7 @@ Yeah, that's really it.
 
 2. Compile the proto-workflow
 
-    execute 'python make_params.py my_proto.json my_params.json'
+    execute 'python -m zippy.make_params my_proto.json my_params.json'
 
 3. Fill in the blanks and/or connect the dots
 
@@ -54,9 +54,11 @@ Yeah, that's really it.
 
     4.  Wildcards!  Wildcards are essentially variables.  Set the wildcard in the wildcard section, and then when you use that string surrounded by curly braces, it will automatically substitute.  See the example below.
 
+    5.  And more!  Check out the [complete params syntax](https://git.illumina.com/Oncology/zippy/wiki/Complete-params-file-syntax).
+
 4. Run ZIPPY
 
-    To run ZIPPY, execute 'python zippy.py my_params.json'
+    To run ZIPPY, execute 'python -m zippy.zippy my_params.json'
 
 That's it!
 
