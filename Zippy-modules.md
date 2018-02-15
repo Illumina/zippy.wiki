@@ -9,7 +9,8 @@ Here we list the current zippy modules and their file output formats.  To use a 
 - BWAAlignStatsRunner: Performs various picard metrics
   - Outputs align_stats, insert_stats, insert_plot (pdf image)
 - DataRunner: Loads into the pipeline external data from a specified directory.
-  - Outputs all data found in the specified directory.  It assumes that all data files associated with a sample will have the **sample name** somewhere in the filename.  The output type is taken from the file extension.
+  - Outputs all data found in the specified directory. It assumes that sample names will be in the name of relevant files.
+    It performs no workflow.  For the DataRunner, you must define in the json file self.params.self.samples, a list of samples to load, or self.params.self.sample_sheet, a csv sample sheet that has information about what samples to load. For file types that need to be mapped to ZIPPY types, you can use self.params.self.optional.type_map, which is a map from raw file types to types that zippy expects. For example, for rsem files going to edger, rsem produces '.genes.results' files, but the proper ZIPPY type is 'rsem'.  Thus, set type_map to {".genes.results":"rsem"}.
 - RSEMRunner: RNA quantification
   - Outputs rsem (a genes.results file)
 - MACSRunner: Peak calling
