@@ -11,3 +11,8 @@ Here is all of the special syntax that can be used in a params file.
 - skip: If skip: true, the stage's workflow is not executed.  This can be used for debugging, or when a downstream stage has failed for whatever reason.
 - stage: what workflow step will be run.
 - identifier: a unique name for disambiguating this instance of the stage.
+
+## Special zippy options
+
+Certain parameters will affect the behavior of zippy:
+- zippy_fix_duplicate_sample_names: By default, zippy will raise an error if sample names are identical.  If this variable is true, zippy will, if a run has non-unique sample names, replace them with the sample ids.
