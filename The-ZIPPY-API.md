@@ -25,7 +25,7 @@ The ZIPPY API lets you load, modify, save and execute ZIPPY parameters files.  T
 
 Example: running the same zippy settings over multiple runs.  Given a input map of runs, we load a base parameters file, and set the input run directory and other parameters on a per-run basis.
 
-    import zippy
+    from zippy import zippy
     for (identifier, dir_name) in run_map.iteritems():
         #load template params file
         params = zippy.load_params('base_params.json')
