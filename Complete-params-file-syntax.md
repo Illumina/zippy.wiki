@@ -6,11 +6,22 @@ Here is all of the special syntax that can be used in a params file.
 - wildcards: A dictionary of wildcards.  Wildcards are variables for your parameters file.  For example, if you set "path" : "/path/to/file", then anywhere in your parameters file, you can use the "{path}" macro.  It will be automatically substituted to "/path/to/file" by ZIPPY.
 - imports: Contains a list of module names.  These modules will be imported by ZIPPY, and all classes that end in Runner will be available for use as pipeline stages.
 - stages: Contains a list of dictionaries.  Each dictionary contains all the parameters needed for a stage
+- docker: A dictionary of docker names to docker dictionaries
+
+## Subsections of a docker dictionary
+Each dictionary in the 'docker' section of the parameters file defines the configuration of a single docker image.
+- image: the server location of your docker image
+- image_file_path: the local path to your docker image
+- pull: If true, uses docker pull from <image>, else, uses docker load from <image_file_path>
+- mount_points: a list of docker mount points.  Follows docker syntax (e.g., "/home:/home" is  mount point mapping home to home)
+- intercept_mounts: if true, global variables containing mount strings will be intercepted and moved into the docker namespace.  For example, if params.output_dir is '/home/aaron/my_output', but there is a docker mount of '/home/aaron:/aaron', if intercept_mounts is true, then params.output_dir will be overridden to '/aaron/my_output'
 
 ## Subsections of a stage dictionary
 - skip: If skip: true, the stage's workflow is not executed.  This can be used for debugging, or when a downstream stage has failed for whatever reason.
 - stage: what workflow step will be run.
 - identifier: a unique name for disambiguating this instance of the stage.
+- output_dir: virtually all stages result in output.  Output_dir is the directory where the stage should place its output.
+- use_docker: a string containing a docker name.  If this parameter is set, the stage will automatically be run in a docker image.
 
 ## Special zippy options
 
