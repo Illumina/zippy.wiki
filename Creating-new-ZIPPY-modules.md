@@ -57,8 +57,9 @@ There are a few interesting things to note about this runner.
     self.task[sample].append(workflowRunner.addTask('{}_{}'.format(self.identifier, sample), subsample_command, dependencies=dependencies))
     ```
 
-    This pattern adds your command to the workflow, mindful of dependencies, and sets up self.task[sample] to contain this sample's new dependencies for this stage.
+    Stages should store the dependencies _they create for their children_ in the tasks object.  In the usual case, you will want to set up a default dict from sample to a task or list of tasks.  This pattern adds your command to the workflow, mindful of dependencies, and sets up self.task[sample] to contain this sample's new dependencies for this stage.  By default, this stage's get_dependencies will return self.task[sample].
 
 - Your output should be per-sample, and in the form of a python dictionary.  The map should be from file_type to file_name.  If you are using a common file type, make sure that your file_type descriptor matches what other modules expect!
 
+- Our example here is of the usual case of one sample in -> one sample out.  In more complicated cases, you will have to override a bit more functionality.  
 There are many other examples in ModularRunner.py that show a variety of ways to implement your pipeline stage!
