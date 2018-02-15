@@ -4,8 +4,8 @@ Welcome to the ZIPPY wiki!
 
 **For developers**, check out the section on how to implement new ZIPPY modules
 
-**To find the ZIPPY code**, it is currently in the 'workflow' directory, and consists of the files:
+**To find the ZIPPY code**, it is currently in the 'zippy' directory.  The most important files are:
 - zippy.py (Runs a workflow)
 - make_params.py ('Compiles' a list of stages into a full workflow json.)
-- ModularRunner.py  (Contains the current set of modules)
+- modular_runner.py  (Contains the current set of modules)
 - params.py (Helper object for handling parameters)
