@@ -13,6 +13,7 @@ Want to make a new ZIPPY module?  Awesome!  Here's what you need to know:
 - The params object contains all the parameters for the class that need to be chosen by the user.  There are two parts of the namespace
   - global.  For example, params.genome refers to the genome fasta file, which is the same for all pipeline modules.
   - local.  Some parameters vary per instance of the module, such as the output directory.  We do some magic so that these parameters can be accessed using the self keyword, e.g., params.self.output_dir.
+  - optional.  Another feature of the params object is that parameters can be defined to be optional.  To do so, use the syntax: params.optional.my_optional_param.  Optional parameters must be tagged optional at every use, otherwise they will be considered required.  Optional parameters may be in either the global or the local namespace.
 
 Let's look at a simple runner:
 
