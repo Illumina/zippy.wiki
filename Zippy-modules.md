@@ -19,16 +19,22 @@ Here we list the current zippy modules and their file output formats.  To use a 
   - Outputs bam
 - SubsampleBAMRunner: Runs samtools view subsampling
   - Outputs bam
+- BloomSubsampleBAMRunner: Runs subsampling using a bloom filter
+  - Outputs bam
 - MergeBamRunner: Runs samtools merge.  Currently many-to-one, but a many-to-fewer version is possible.
   - Inputs: samples: which sample names to merge from incoming stages
   - Outputs (one) bam
 - IndelRealignment: Runs Hygea.  Experimental!
   - Outputs bam
-- Pisces: Runs... uh... you got this one.  Experimental!
+- Pisces: Runs... uh... you got this one.
   - Outputs vcf
 - STAR:
   - Takes the 'args' parameter for command line arguments to be passed to STAR
   - Outputs bam
+- Strelka:
+  - Runs the Strelka variant caller
+  - Inputs: bam
+  - Outputs: vcf
 - FastQC
   - Inputs: fastq
   - Outputs: produces statistical output, but currently returns no output to ZIPPY
