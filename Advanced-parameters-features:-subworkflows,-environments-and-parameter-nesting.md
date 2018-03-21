@@ -1,4 +1,4 @@
-#Subworkflows.
+# Subworkflows.
 ZIPPY supports workflows that call into other workflows through the use of 'subworkflows'.
 
 A valid subworkflow file is a standard ZIPPY json file that may contain:
@@ -22,14 +22,15 @@ A subworkflow is defined in the 'stages' section of a ZIPPY workflow.  Here is a
 ```
 The 'subworkflow' defines the path to the subworkflow json file.  The 'identifier' is a string with is suffixed to the identifier of all stages in the subworkflow.  (In our example here, the subworkflow has a stage with identifier 'bwa'.  Once we define the subworkflow identifier '_sub', the new canonical identifier for that stage becomes 'bwa_sub'.)  The 'previous_stage' defines a map from subworkflow stages to the 
 
-##Depending on subworkflows
+## Depending on subworkflows
+Currently, subworkflow stages can be called directly by identifier.  This breaks encapsulation, so in the future, we will likely require the subworkflow definition to explicitly expose stages that downstream stages can depend on.  To be forwards compatible, you can add a list 'output_stages' to your subworkflow definition, which lists the identifier (with suffix) of stages which you would like to expose.
 
-#Environments
+# Environments
 An 'environment' in ZIPPY is defined as a standard ZIPPY json params file which is used to 
 In either a stage, or at the top level, can set 'environment' to a path.  The environment is a simple json file containing ONLY a top level map.
 
 
-#Nesting
+# Nesting
 ZIPPY global parameters can be defined at several layers of the hierarchy.  For example, let's say you want to test alignment to two different genomes in the same workflow.  Typically, ZIPPY defines the genome folder as self.params.genome, and it's assumed to be the same for every stage.  However, you can break this assumption by redefining the genome in specific stages where needed.  Here's an example of stages that would run bwa twice, once with the 'default' genome path, and once with an overridden genome path:
 ```
 "stages": [...
