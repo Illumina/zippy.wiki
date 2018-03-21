@@ -63,16 +63,17 @@ self.params.x
 4.  defined in the top level environment json file
 5.  Optional default value (only if a parameter is optional, and an optional value has been defined)
 
-#For developers, here are some implementation details of how this works.
+# Notes for Developers
+Here is some implementation details for how these features work.
 
 At json load time:
--the subworkflows will be expanded and added natively to the workflow
--environment variables will be added to the params object if their corresponding value is not already defined
+- the subworkflows will be expanded and added natively to the workflow
+- environment variables will be added to the params object if their corresponding value is not already defined
 
 At param lookup time:
--when .self is encountered, a flag (self._self_mode) is set so that the next non-self lookup will be in 'self mode'.
--getattribute has been overridden to first check in the params.self namespace, and then (if not in self mode) to look in the broader namespace.  It then sets the self_mode flag to false
--downside: lookups to the params object are not threadsafe due to the potential of self_flag states to collide.  This shouldn't be a big issue.
+- when .self is encountered, a flag (self._self_mode) is set so that the next non-self lookup will be in 'self mode'.
+- getattribute has been overridden to first check in the params.self namespace, and then (if not in self mode) to look in the broader namespace.  It then sets the self_mode flag to false
+- downside: lookups to the params object are not threadsafe due to the potential of self_flag states to collide.  This shouldn't be a big issue.
 
 When json is saved:
--environment variables and subworkflows will have been merged, and so a single file is written out.
+- environment variables and subworkflows will have been merged, and so a single file is written out.
