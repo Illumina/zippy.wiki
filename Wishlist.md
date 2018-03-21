@@ -5,8 +5,8 @@ Features that are on the radar for improving ZIPPY:
 - Non consecutive chaining inferred by output type
 - ~~Easy importing of new modules from different files~~ (added)
 - Validation of pipeline stages based on I/O formats
-- ~~Parameter system improvements: lower level parameters overwrite higher level parameters~~
-- ~~Subworkflows~~
+- ~~Parameter system improvements: lower level parameters overwrite higher level parameters~~ (added)
+- ~~Subworkflows~~ (added)
 
 Longer term:
 - Automated tracking/traceability (a searchable database of all the data & pipelines that have been run)
