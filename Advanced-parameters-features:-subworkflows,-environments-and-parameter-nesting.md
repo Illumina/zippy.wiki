@@ -51,6 +51,7 @@ ZIPPY global parameters can be defined at several layers of the hierarchy.  For 
 ```
 
 In more detail, here is the complete lookup priority for different parameter types.  Values closer to 0 override values lower in the hierarchy:
+
 self.params.self.x
 1.  defined in the stage
 2.  defined in the stage environment json file
