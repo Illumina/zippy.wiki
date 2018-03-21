@@ -15,6 +15,7 @@ Each dictionary in the 'docker' section of the parameters file defines the confi
 - pull: If true, uses docker pull from <image>, else, uses docker load from <image_file_path>
 - mount_points: a list of docker mount points.  Follows docker syntax (e.g., "/home:/home" is  mount point mapping home to home)
 - intercept_mounts: if true, global variables containing mount strings will be intercepted and moved into the docker namespace.  For example, if params.output_dir is '/home/aaron/my_output', but there is a docker mount of '/home/aaron:/aaron', if intercept_mounts is true, then params.output_dir will be overridden to '/aaron/my_output'
+- engine: What execution platform to run the image on.  Currently either 'singularity' or 'docker' are supported.
 
 ## Subsections of a stage dictionary
 - skip: If skip: true, the stage's workflow is not executed.  This can be used for debugging, or when a downstream stage has failed for whatever reason.
