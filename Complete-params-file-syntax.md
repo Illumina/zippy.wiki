@@ -18,11 +18,24 @@ Each dictionary in the 'docker' section of the parameters file defines the confi
 - engine: What execution platform to run the image on.  Currently either 'singularity' or 'docker' are supported.
 
 ## Subsections of a stage dictionary
+
+Stage dictionaries contain either Stages or Subworkflows
+
+### Stage parameters
+
 - skip: If skip: true, the stage's workflow is not executed.  This can be used for debugging, or when a downstream stage has failed for whatever reason.
 - stage: what workflow step will be run.
 - identifier: a unique name for disambiguating this instance of the stage.
 - output_dir: virtually all stages result in output.  Output_dir is the directory where the stage should place its output.
 - use_docker: a string containing a docker name.  If this parameter is set, the stage will automatically be run in a docker image.
+
+### Subworkflow parameters
+
+- subworkflow: path to the subworkflow json file.
+- identifier: a unique suffix identifying the subworkflow.  The subworkflow identifier will be suffixed to all sub-stage identifiers and all sub-stage output directories
+- previous_stage.  Dictionary.  Map from sub-stage identifiers to the identifiers of the stages they depend on.  The dictionary values may be strings (if the stage depends only on a single previous stage) or lists (if the stage depends on multiple previous stages)
+-zippy_do_not_append_identifier_to_paths: Boolean, default=False.  By default, subworkflow output directories are suffixed by the subworkflow identifier.  If this is true, subworkflow output directories will not be suffixed. 
+
 
 ## Special zippy options
 
