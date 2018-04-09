@@ -5,7 +5,8 @@ A valid subworkflow file is a standard ZIPPY json file that may contain:
 1.  Wildcards
 2.  Stages
 3.  Dockers
-that means that all global-level variables required by stages in the subworkflow must currently be defined in the top-level workflow params file.  (This is something we hope to improve some day.)
+
+That means that all global-level variables required by stages in the subworkflow must currently be defined in the top-level workflow params file.  (This is something we hope to improve some day.)
 
 Wildcards, stages and dockers may not conflict by identifer/name with entities at the top level / in other subworkflows. 
  Wildcards will only substitute at the same level as they are defined
