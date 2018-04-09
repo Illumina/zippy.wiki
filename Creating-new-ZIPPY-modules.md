@@ -61,7 +61,7 @@ There are a few interesting things to note about this runner.
 
 - Your output should be per-sample, and in the form of a python dictionary.  The map should be from file_type to file_name.  If you are using a common file type, make sure that your file_type descriptor matches what other modules expect!  Current common file types are:
   - fastq
-  - bam (should be sorted and indexed)
+  - bam (by convention, output bams should be sorted and indexed, as many other tools require that)
   - vcf
 
 - Our example here is of the usual case of one sample in -> one sample out.  In more complicated cases, you will have to override a bit more functionality.  
